@@ -6,6 +6,7 @@ QUESTION 1:
 <img width="820" height="838" alt="image" src="https://github.com/user-attachments/assets/b88112e7-6361-4570-8e61-ab5635b9be91" />
 # OUTPUT
 <img width="553" height="813" alt="image" src="https://github.com/user-attachments/assets/fb123cd1-d3cc-4ee4-a101-c865c3d3576f" />
+
 # QUESTION 2:
 <img width="459" height="562" alt="image" src="https://github.com/user-attachments/assets/f3276f5a-a38d-4613-aaa3-84f328a8a0cf" />
 
