@@ -147,6 +147,115 @@ int main() {
     return 0;
 }
 
+
+
 # OUTPUT
 <img width="702" height="831" alt="image" src="https://github.com/user-attachments/assets/6d5e5f73-e41a-4da1-b395-80f414cf2a2f" />
+# QUESTION 3:
+<img width="453" height="584" alt="image" src="https://github.com/user-attachments/assets/8773b5c2-b5a4-4836-b60c-6bd80ec078c2" />
 
+
+
+
+
+#include <iostream>
+#include <fstream>
+#include <vector>
+using namespace std;
+
+class Employee {
+private:
+    int employee_id;
+    string name;
+    float salary;
+
+public:
+    // Constructor
+    Employee() {
+        employee_id = 0;
+        name = "";
+        salary = 0;
+    }
+
+    // Parameterized Constructor
+    Employee(int id, string n, float s) {
+        employee_id = id;
+        name = n;
+        salary = s;
+    }
+
+    // Calculate Salary (Bonus - Deduction Logic)
+    void calculateSalary() {
+        float bonus = salary * 0.10;      // 10% bonus
+        float deduction = salary * 0.05;  // 5% deduction
+        salary = salary + bonus - deduction;
+    }
+
+    // Read from file
+    void readFromFile(ifstream &inFile) {
+        inFile >> employee_id >> name >> salary;
+    }
+
+    // Write to file
+    void writeToFile(ofstream &outFile) {
+        outFile << employee_id << " " << name << " " << salary << endl;
+    }
+
+    // Display (optional)
+    void display() {
+        cout << employee_id << " " << name << " " << salary << endl;
+    }
+};
+
+int main() {
+    ifstream inFile("employees.txt");
+    ofstream outFile("updated_employees.txt");
+
+    // Exception Handling (File check)
+    if (!inFile) {
+        cout << "Error: Input file not found!" << endl;
+        return 1;
+    }
+
+    if (!outFile) {
+        cout << "Error: Cannot create output file!" << endl;
+        return 1;
+    }
+
+    vector<Employee> employees;
+
+    // Read data from file
+    while (!inFile.eof()) {
+        Employee emp;
+        emp.readFromFile(inFile);
+
+        if (inFile) { // ensure valid read
+            employees.push_back(emp);
+        }
+    }
+
+    // Process salary
+    for (auto &emp : employees) {
+        emp.calculateSalary();
+    }
+
+    // Write updated data to file
+    for (auto &emp : employees) {
+        emp.writeToFile(outFile);
+    }
+
+    // Optional display
+    cout << "\nUpdated Employee Records:\n";
+    for (auto &emp : employees) {
+        emp.display();
+    }
+
+    inFile.close();
+    outFile.close();
+
+    return 0;
+}
+
+# OUTPUT
+
+<img width="394" height="184" alt="image" src="https://github.com/user-attachments/assets/1e628817-734b-4042-9bfe-d8897b222da4" />
