@@ -159,8 +159,11 @@ int main() {
 
 
 #include <iostream>
+
 #include <fstream>
+
 #include <vector>
+
 using namespace std;
 
 class Employee {
@@ -171,6 +174,7 @@ private:
 
 public:
     // Constructor
+    
     Employee() {
         employee_id = 0;
         name = "";
@@ -208,6 +212,7 @@ public:
 };
 
 int main() {
+
     ifstream inFile("employees.txt");
     ofstream outFile("updated_employees.txt");
 
